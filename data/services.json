@@ -73,8 +73,8 @@
     "id": "bright-smiles-van",
     "name": "Bright Smiles Mobile Dental Van",
     "category": "Health",
-    "description": "Free dental check-ups, cleanings and tooth extractions from a mobile van that visits a different district each week.",
-    "tags": ["dental", "dentist", "teeth", "tooth", "health", "free", "kids", "children", "mobile"],
+    "description": "A free dentist for adults and children: check-ups, cleanings and tooth extractions from a mobile van that visits a different district each week.",
+    "tags": ["dental", "dentist", "teeth", "tooth", "health", "free", "kids", "child", "children", "mobile"],
     "hours": "Visits every Friday 9:00am - 2:00pm (see schedule)",
     "location": "Rotates between district squares",
     "contact": "schedule@brightsmiles.example.org · 555-0108"
