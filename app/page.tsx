@@ -17,6 +17,8 @@ export default function Home() {
 
     // Don't send an empty question.
     if (!question.trim()) {
+      setAnswer("");
+      setResults([]);
       setError("Please type a question first.");
       return;
     }
