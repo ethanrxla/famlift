@@ -135,3 +135,18 @@ code {
     width: 100%;
   }
 }
+
+.loading {
+  color: var(--muted);
+  text-align: center;
+  padding: 24px;
+}
+
+.answer {
+  background: #e7f4ef;
+  border-left: 4px solid var(--brand);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+}
