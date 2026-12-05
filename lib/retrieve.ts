@@ -38,7 +38,23 @@ const NAME_WEIGHT = 3;
 const TAG_WEIGHT = 2;
 const DESCRIPTION_WEIGHT = 1;
 
-const MAX_RESULTS = 3;
+const MAX_RESULTS = 6;
+
+// Profile tags added by the walkthrough (see profileWords in app/page.tsx).
+// A matching profile tag gets an extra boost so it outranks generic matches.
+const PROFILE_TAGS = new Set([
+  "jamaica", "paid", "lowcost", "youngparent", "grandparent", "workingparent", "largefamily",
+]);
+const PROFILE_BOOST = 3;
+
+// Resources only meant for a specific audience. A service carrying any of
+// these tags is shown only when the question includes one of its gated tags.
+const GATED_TAGS = new Set(["jamaica", "paid", "youngparent", "grandparent"]);
+
+function isAllowed(service: Service, keywords: string[]): boolean {
+  const gated = service.tags.filter((tag) => GATED_TAGS.has(tag));
+  return gated.length === 0 || gated.some((tag) => keywords.includes(tag));
+}
 
 // Split text into lowercase words: "Kids' meals!" -> ["kids", "meals"]
 function toWords(text: string): string[] {
@@ -70,6 +86,7 @@ function scoreService(service: Service, keywords: string[]): number {
     if (matches(keyword, nameWords)) score += NAME_WEIGHT;
     if (matches(keyword, tagWords)) score += TAG_WEIGHT;
     if (matches(keyword, descriptionWords)) score += DESCRIPTION_WEIGHT;
+    if (PROFILE_TAGS.has(keyword) && service.tags.includes(keyword)) score += PROFILE_BOOST;
   }
   return score;
 }
@@ -84,6 +101,7 @@ export function retrieve(question: string, services: Service[]): RetrieveResult 
   const keywords = getKeywords(question);
 
   const results = services
+    .filter((service) => isAllowed(service, keywords))
     .map((service) => ({ service, score: scoreService(service, keywords) }))
     .filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score)

@@ -3,4 +3,4 @@
 //
 // NEXT_PUBLIC_* variables are copied into the browser code at BUILD time,
 // so they are public. Never put a secret in a NEXT_PUBLIC_ variable.
-export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Community Helper";
+export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Community Helper for Parents";
