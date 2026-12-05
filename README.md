@@ -80,6 +80,22 @@ git checkout final                   # footer with env vars, mobile polish
 2. Change the title, tagline and placeholder text in `app/page.tsx`.
 3. Test 3 questions your user would really ask. Commit.
 
+## Environment variables
+
+Copy the example file and edit it (`.env.local` is git-ignored, so it never reaches GitHub):
+
+```bash
+cp .env.example .env.local
+```
+
+| Name | Default | Where it shows |
+| --- | --- | --- |
+| `NEXT_PUBLIC_APP_NAME` | `Community Helper` | Page title, header and footer (public, built into the page) |
+| `SUPPORT_CONTACT` | `help@example.org` | Footer (read on the server only) |
+
+Restart `npm run dev` after changing `.env.local`. On Vercel, set them under
+**Settings → Environment Variables** and redeploy.
+
 ## Deploy
 
 See [DEPLOY.md](DEPLOY.md) for GitHub → Vercel steps and troubleshooting.

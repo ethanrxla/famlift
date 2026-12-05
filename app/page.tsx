@@ -1,9 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { APP_NAME } from "@/lib/config";
 import type { Service } from "@/lib/retrieve";
 
+const MAX_LENGTH = 300;
 const GENERIC_ERROR = "Something went wrong, please try again.";
+const EXAMPLES = ["I need food for my kids", "Job training", "A dentist for my child"];
 
 export default function Home() {
   const [question, setQuestion] = useState("");
@@ -12,11 +15,9 @@ export default function Home() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
+  async function ask(text: string) {
     // Don't send an empty question.
-    if (!question.trim()) {
+    if (!text.trim()) {
       setAnswer("");
       setResults([]);
       setError("Please type a question first.");
@@ -33,7 +34,7 @@ export default function Home() {
       const response = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question }),
+        body: JSON.stringify({ question: text }),
       });
       const data = await response.json().catch(() => ({}));
 
@@ -53,10 +54,22 @@ export default function Home() {
     }
   }
 
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    ask(question);
+  }
+
+  function tryExample(example: string) {
+    setQuestion(example);
+    ask(example);
+  }
+
+  const tooLong = question.length > MAX_LENGTH;
+
   return (
     <main className="container">
       <header>
-        <h1>Community Helper</h1>
+        <h1>{APP_NAME}</h1>
         <p className="tagline">
           Ask a question and we&apos;ll point you to local services that can help.
         </p>
@@ -75,10 +88,34 @@ export default function Home() {
             value={question}
             onChange={(event) => setQuestion(event.target.value)}
             autoComplete="off"
+            enterKeyHint="search"
+            aria-describedby="question-count"
           />
           <button type="submit" className="ask-button" disabled={loading}>
             {loading ? "Searching…" : "Ask"}
           </button>
+        </div>
+        <div className="form-footer">
+          <div className="examples">
+            <span className="examples-label">Try:</span>
+            {EXAMPLES.map((example) => (
+              <button
+                key={example}
+                type="button"
+                className="chip"
+                onClick={() => tryExample(example)}
+                disabled={loading}
+              >
+                {example}
+              </button>
+            ))}
+          </div>
+          <span
+            id="question-count"
+            className={tooLong ? "count count-over" : "count"}
+          >
+            {question.length}/{MAX_LENGTH}
+          </span>
         </div>
       </form>
 

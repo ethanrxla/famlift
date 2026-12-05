@@ -206,3 +206,120 @@ code {
   padding: 14px 16px;
   margin: 0 0 16px;
 }
+
+/* ---------- Final polish ---------- */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page > main {
+  flex: 1;
+  width: 100%;
+}
+
+.form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.examples-label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.chip {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  min-height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #f1f5f3;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--brand);
+  color: var(--brand-dark);
+}
+
+.count {
+  color: var(--muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  padding-top: 8px;
+}
+
+.count-over {
+  color: var(--error-text);
+  font-weight: 700;
+}
+
+.ask-button:focus-visible,
+.chip:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 16px 20px;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer-note {
+  font-size: 0.8rem;
+  margin-top: 4px !important;
+}
+
+.footer-contact {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 20px 14px 32px;
+  }
+  h1 {
+    font-size: 1.6rem;
+  }
+  .ask-input,
+  .ask-button {
+    min-height: 48px;
+  }
+  .form-footer {
+    flex-direction: column-reverse;
+    gap: 6px;
+  }
+  .count {
+    align-self: flex-end;
+    padding-top: 0;
+  }
+  .card dl {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .card dd {
+    margin-bottom: 6px;
+  }
+}
