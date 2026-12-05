@@ -3,29 +3,52 @@
 import { useState } from "react";
 import type { Service } from "@/lib/retrieve";
 
+const GENERIC_ERROR = "Something went wrong, please try again.";
+
 export default function Home() {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
   const [results, setResults] = useState<Service[]>([]);
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    // Don't send an empty question.
+    if (!question.trim()) {
+      setError("Please type a question first.");
+      return;
+    }
+
     setLoading(true);
     setAnswer("");
     setResults([]);
+    setError("");
 
-    // Send the question to our back end (app/api/ask/route.ts)
-    const response = await fetch("/api/ask", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question }),
-    });
-    const data = await response.json();
+    try {
+      // Send the question to our back end (app/api/ask/route.ts)
+      const response = await fetch("/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question }),
+      });
+      const data = await response.json().catch(() => ({}));
 
-    setAnswer(data.answer);
-    setResults(data.results ?? []);
-    setLoading(false);
+      if (!response.ok) {
+        // 400 = our friendly validation message, 500 = server problem.
+        setError(data.error ?? GENERIC_ERROR);
+        return;
+      }
+
+      setAnswer(data.answer);
+      setResults(data.results ?? []);
+    } catch {
+      // The request never reached the server (offline, server stopped...).
+      setError(GENERIC_ERROR);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -37,7 +60,7 @@ export default function Home() {
         </p>
       </header>
 
-      <form className="ask-form" onSubmit={handleSubmit}>
+      <form className="ask-form" onSubmit={handleSubmit} noValidate>
         <label htmlFor="question" className="label">
           What do you need help with?
         </label>
@@ -58,6 +81,11 @@ export default function Home() {
       </form>
 
       <section className="results" aria-live="polite">
+        {error && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
         {loading && <p className="loading">Searching…</p>}
         {!loading && answer && <p className="answer">{answer}</p>}
         {!loading &&
@@ -76,7 +104,7 @@ export default function Home() {
               </dl>
             </article>
           ))}
-        {!loading && !answer && (
+        {!loading && !answer && !error && (
           <p className="empty">Your answers will appear here.</p>
         )}
       </section>

@@ -197,3 +197,12 @@ code {
 .card dd {
   margin: 0;
 }
+
+.error {
+  background: var(--error-bg);
+  color: var(--error-text);
+  border-left: 4px solid var(--error-text);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 0 0 16px;
+}
