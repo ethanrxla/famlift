@@ -1,0 +1,202 @@
+[
+  {
+    "id": "harvest-table-pantry",
+    "name": "Harvest Table Food Pantry",
+    "category": "Food",
+    "description": "Free weekly grocery bundles for families, including rice, flour, canned goods and fresh produce when available. No paperwork needed for your first visit.",
+    "tags": ["food", "groceries", "pantry", "family", "families", "free", "hunger"],
+    "hours": "Tue & Thu 9:00am - 1:00pm",
+    "location": "Hillside Community Centre, Main Road",
+    "contact": "pantry@harvesttable.example.org · 555-0101"
+  },
+  {
+    "id": "little-bellies-meals",
+    "name": "Little Bellies Kids Meal Programme",
+    "category": "Food",
+    "description": "Hot breakfast and lunch for children aged 3-16 during school holidays and weekends. Parents and guardians are welcome to eat too.",
+    "tags": ["food", "meals", "kids", "children", "child", "breakfast", "lunch", "school", "holidays"],
+    "hours": "Sat & Sun 8:00am - 12:00pm; daily during school holidays",
+    "location": "Seaview Primary School canteen, Bay Street",
+    "contact": "meals@littlebellies.example.org · 555-0102"
+  },
+  {
+    "id": "neighbour-kitchen",
+    "name": "Neighbour's Kitchen Community Meals",
+    "category": "Food",
+    "description": "A free hot dinner every weekday evening, open to anyone. Takeaway plates are available for people who cannot stay.",
+    "tags": ["food", "meals", "dinner", "hot", "free", "homeless", "seniors", "community"],
+    "hours": "Mon - Fri 5:00pm - 7:00pm",
+    "location": "Church Hall, Market Square",
+    "contact": "hello@neighbourskitchen.example.org · 555-0103"
+  },
+  {
+    "id": "skillsup-centre",
+    "name": "SkillsUp Job Training Centre",
+    "category": "Jobs & Training",
+    "description": "Free 8-week job training courses in customer service, basic IT, hospitality and construction safety, with a certificate at the end.",
+    "tags": ["jobs", "job", "training", "skills", "courses", "certificate", "employment", "work", "career"],
+    "hours": "Mon - Fri 8:30am - 4:30pm",
+    "location": "Old Post Office Building, King Street",
+    "contact": "enrol@skillsup.example.org · 555-0104"
+  },
+  {
+    "id": "next-step-careers",
+    "name": "Next Step Career Desk",
+    "category": "Jobs & Training",
+    "description": "One-to-one help writing a CV, practising interviews and searching for jobs online. Weekly list of local vacancies.",
+    "tags": ["jobs", "job", "cv", "resume", "interview", "career", "employment", "work", "vacancies"],
+    "hours": "Wed - Sat 10:00am - 3:00pm",
+    "location": "Parish Library, North Side",
+    "contact": "careers@nextstep.example.org · 555-0105"
+  },
+  {
+    "id": "youth-apprentice-link",
+    "name": "Youth Apprentice Link",
+    "category": "Jobs & Training",
+    "description": "Matches young people aged 17-24 with paid apprenticeships in auto repair, electrical work, plumbing and agriculture.",
+    "tags": ["youth", "young", "apprenticeship", "training", "jobs", "job", "trades", "paid", "work"],
+    "hours": "Mon - Thu 9:00am - 5:00pm",
+    "location": "Riverside Business Park, Unit 4",
+    "contact": "apply@apprenticelink.example.org · 555-0106"
+  },
+  {
+    "id": "wellspring-clinic",
+    "name": "Wellspring Community Health Clinic",
+    "category": "Health",
+    "description": "Low-cost doctor visits, blood pressure and diabetes checks, and basic medicines. Walk-ins welcome before noon.",
+    "tags": ["health", "doctor", "clinic", "medical", "medicine", "diabetes", "blood pressure", "sick", "checkup"],
+    "hours": "Mon - Sat 7:30am - 3:00pm",
+    "location": "Wellspring Plaza, East Road",
+    "contact": "frontdesk@wellspring.example.org · 555-0107"
+  },
+  {
+    "id": "bright-smiles-van",
+    "name": "Bright Smiles Mobile Dental Van",
+    "category": "Health",
+    "description": "Free dental check-ups, cleanings and tooth extractions from a mobile van that visits a different district each week.",
+    "tags": ["dental", "dentist", "teeth", "tooth", "health", "free", "kids", "children", "mobile"],
+    "hours": "Visits every Friday 9:00am - 2:00pm (see schedule)",
+    "location": "Rotates between district squares",
+    "contact": "schedule@brightsmiles.example.org · 555-0108"
+  },
+  {
+    "id": "mother-baby-corner",
+    "name": "Mother & Baby Care Corner",
+    "category": "Health",
+    "description": "Prenatal check-ups, baby weigh-ins, vaccinations reminders and breastfeeding support for new and expecting mothers.",
+    "tags": ["pregnancy", "pregnant", "baby", "babies", "mother", "mothers", "prenatal", "health", "vaccination", "kids"],
+    "hours": "Tue - Fri 9:00am - 1:00pm",
+    "location": "Wellspring Plaza, East Road (Room 2)",
+    "contact": "care@motherbaby.example.org · 555-0109"
+  },
+  {
+    "id": "calm-waters-line",
+    "name": "Calm Waters Listening Line",
+    "category": "Mental Health",
+    "description": "Free, confidential support from trained volunteers for anyone feeling stressed, anxious, lonely or overwhelmed. Text or call.",
+    "tags": ["mental health", "mental", "stress", "anxiety", "anxious", "lonely", "depression", "counselling", "support", "talk"],
+    "hours": "Every day 6:00pm - midnight",
+    "location": "Phone and text service",
+    "contact": "talk@calmwaters.example.org · 555-0110"
+  },
+  {
+    "id": "open-door-counselling",
+    "name": "Open Door Counselling Rooms",
+    "category": "Mental Health",
+    "description": "Short-term counselling for individuals and families, including grief support and help for young people dealing with bullying.",
+    "tags": ["counselling", "counseling", "therapy", "grief", "family", "bullying", "youth", "mental health", "support"],
+    "hours": "Mon, Wed, Fri 10:00am - 6:00pm",
+    "location": "Garden Lane Community House",
+    "contact": "book@opendoor.example.org · 555-0111"
+  },
+  {
+    "id": "safe-harbour-shelter",
+    "name": "Safe Harbour Night Shelter",
+    "category": "Housing",
+    "description": "Emergency overnight beds, showers and a hot breakfast for adults without a safe place to sleep. Separate family rooms available.",
+    "tags": ["shelter", "housing", "homeless", "bed", "sleep", "emergency", "night", "shower"],
+    "hours": "Every night 7:00pm - 8:00am",
+    "location": "Harbour Road, behind the bus terminal",
+    "contact": "intake@safeharbour.example.org · 555-0112"
+  },
+  {
+    "id": "roof-repair-crew",
+    "name": "Helping Hands Home Repair Crew",
+    "category": "Housing",
+    "description": "Volunteer crew that fixes leaking roofs, broken doors and storm damage for seniors and low-income households at no cost.",
+    "tags": ["housing", "home", "repair", "roof", "storm", "hurricane", "damage", "seniors", "volunteer"],
+    "hours": "Requests taken Mon - Fri 9:00am - 4:00pm",
+    "location": "Serves the whole parish",
+    "contact": "repairs@helpinghands.example.org · 555-0113"
+  },
+  {
+    "id": "homework-haven",
+    "name": "Homework Haven After-School Club",
+    "category": "Education",
+    "description": "Free homework help, reading support and exam prep for children aged 6-16, with a snack and safe space after school.",
+    "tags": ["homework", "school", "kids", "children", "tutoring", "reading", "exams", "education", "after school"],
+    "hours": "Mon - Fri 3:00pm - 6:00pm",
+    "location": "Parish Library, North Side",
+    "contact": "club@homeworkhaven.example.org · 555-0114"
+  },
+  {
+    "id": "second-chance-classes",
+    "name": "Second Chance Adult Classes",
+    "category": "Education",
+    "description": "Evening classes for adults to improve reading, maths and digital skills, and to prepare for school-leaving exams.",
+    "tags": ["adult", "education", "classes", "literacy", "reading", "maths", "math", "digital", "computer", "exams", "training"],
+    "hours": "Tue & Thu 6:00pm - 8:30pm",
+    "location": "Seaview Primary School, Bay Street",
+    "contact": "learn@secondchance.example.org · 555-0115"
+  },
+  {
+    "id": "school-supplies-drive",
+    "name": "Back-to-School Supplies Drive",
+    "category": "Education",
+    "description": "Free school bags, books, uniforms and shoes for students from low-income families. Register in July and August.",
+    "tags": ["school", "supplies", "uniforms", "books", "bags", "kids", "children", "students", "free"],
+    "hours": "July - August, Sat 9:00am - 2:00pm",
+    "location": "Hillside Community Centre, Main Road",
+    "contact": "register@schoolsupplies.example.org · 555-0116"
+  },
+  {
+    "id": "golden-years-club",
+    "name": "Golden Years Seniors Club",
+    "category": "Seniors",
+    "description": "Daytime activities, light lunch, health talks and friendly company for people aged 60 and over. Transport can be arranged.",
+    "tags": ["seniors", "elderly", "older", "lunch", "activities", "company", "lonely", "health"],
+    "hours": "Mon, Wed, Fri 10:00am - 2:00pm",
+    "location": "Garden Lane Community House",
+    "contact": "club@goldenyears.example.org · 555-0117"
+  },
+  {
+    "id": "fair-say-legal",
+    "name": "Fair Say Legal Aid Clinic",
+    "category": "Legal",
+    "description": "Free advice from volunteer lawyers on tenancy problems, unpaid wages, child maintenance and family court forms.",
+    "tags": ["legal", "law", "lawyer", "advice", "tenant", "rent", "wages", "court", "rights", "maintenance"],
+    "hours": "Every 2nd and 4th Saturday 9:00am - 1:00pm",
+    "location": "Town Hall Annex, Court Street",
+    "contact": "advice@fairsay.example.org · 555-0118"
+  },
+  {
+    "id": "ready-together-relief",
+    "name": "Ready Together Disaster Relief Hub",
+    "category": "Emergency",
+    "description": "Water, tarpaulins, hygiene kits and emergency food after hurricanes, floods and fires. Also runs free preparedness workshops.",
+    "tags": ["emergency", "disaster", "hurricane", "flood", "fire", "relief", "water", "food", "storm"],
+    "hours": "Open daily during emergencies; workshops 1st Sunday monthly",
+    "location": "Sports Ground Pavilion, West End",
+    "contact": "relief@readytogether.example.org · 555-0119"
+  },
+  {
+    "id": "ride-share-access",
+    "name": "Ride Along Access Transport",
+    "category": "Transport",
+    "description": "Free rides to medical appointments and government offices for seniors and people with disabilities. Book 2 days ahead.",
+    "tags": ["transport", "ride", "rides", "bus", "disability", "wheelchair", "seniors", "appointments", "doctor"],
+    "hours": "Mon - Fri 7:00am - 5:00pm",
+    "location": "Bookings by phone; pickups across the parish",
+    "contact": "book@ridealong.example.org · 555-0120"
+  }
+]
