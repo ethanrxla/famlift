@@ -150,3 +150,50 @@ code {
   margin: 0 0 16px;
   font-size: 1.05rem;
 }
+
+/* ---------- Service cards ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+
+.card h2 {
+  margin: 4px 0 6px;
+  font-size: 1.15rem;
+}
+
+.card p {
+  margin: 0 0 12px;
+}
+
+.category {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand-dark);
+  background: #e7f4ef;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.card dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.card dt {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.card dd {
+  margin: 0;
+}

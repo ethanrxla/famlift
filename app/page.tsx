@@ -1,16 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import type { Service } from "@/lib/retrieve";
 
 export default function Home() {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
+  const [results, setResults] = useState<Service[]>([]);
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setLoading(true);
     setAnswer("");
+    setResults([]);
 
     // Send the question to our back end (app/api/ask/route.ts)
     const response = await fetch("/api/ask", {
@@ -21,6 +24,7 @@ export default function Home() {
     const data = await response.json();
 
     setAnswer(data.answer);
+    setResults(data.results ?? []);
     setLoading(false);
   }
 
@@ -56,6 +60,22 @@ export default function Home() {
       <section className="results" aria-live="polite">
         {loading && <p className="loading">Searching…</p>}
         {!loading && answer && <p className="answer">{answer}</p>}
+        {!loading &&
+          results.map((service) => (
+            <article key={service.id} className="card">
+              <span className="category">{service.category}</span>
+              <h2>{service.name}</h2>
+              <p>{service.description}</p>
+              <dl>
+                <dt>Hours</dt>
+                <dd>{service.hours}</dd>
+                <dt>Where</dt>
+                <dd>{service.location}</dd>
+                <dt>Contact</dt>
+                <dd>{service.contact}</dd>
+              </dl>
+            </article>
+          ))}
         {!loading && !answer && (
           <p className="empty">Your answers will appear here.</p>
         )}
